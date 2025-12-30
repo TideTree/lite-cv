@@ -26,7 +26,7 @@
   - **属性 21: RLS 隔离用户数据**
   - **验证需求: 7.2**
 
-- [ ] 3. 实现认证服务
+- [-] 3. 实现认证服务
   - [ ] 3.1 创建认证服务模块（services/auth.ts）
     - 实现 signUp、signIn、signOut、getCurrentUser 函数
     - 处理 JWT token 存储和管理
