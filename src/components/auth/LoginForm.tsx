@@ -28,7 +28,11 @@ export const LoginForm: React.FC<LoginFormProps> = ({
 
         // Clear error when user starts typing
         if (errors[name]) {
-            setErrors(prev => ({ ...prev, [name]: '' }));
+            setErrors(prev => {
+                const newErrors = { ...prev };
+                delete newErrors[name];
+                return newErrors;
+            });
         }
     };
 

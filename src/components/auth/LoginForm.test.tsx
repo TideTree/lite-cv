@@ -30,10 +30,12 @@ describe('LoginForm', () => {
     });
 
     it('should show validation errors for empty fields', async () => {
-        render(<LoginForm />);
+        const { container } = render(<LoginForm />);
 
-        const submitButton = screen.getByRole('button', { name: /sign in/i });
-        fireEvent.click(submitButton);
+        const form = container.querySelector('form');
+
+        // Submit the form directly to bypass browser validation
+        fireEvent.submit(form!);
 
         await waitFor(() => {
             expect(screen.getByText('Email is required')).toBeInTheDocument();
@@ -42,13 +44,13 @@ describe('LoginForm', () => {
     });
 
     it('should show validation error for invalid email', async () => {
-        render(<LoginForm />);
+        const { container } = render(<LoginForm />);
 
         const emailInput = screen.getByLabelText(/email address/i);
-        const submitButton = screen.getByRole('button', { name: /sign in/i });
+        const form = container.querySelector('form');
 
         fireEvent.change(emailInput, { target: { value: 'invalid-email' } });
-        fireEvent.click(submitButton);
+        fireEvent.submit(form!);
 
         await waitFor(() => {
             expect(screen.getByText('Please enter a valid email address')).toBeInTheDocument();
@@ -56,13 +58,13 @@ describe('LoginForm', () => {
     });
 
     it('should clear validation errors when user starts typing', async () => {
-        render(<LoginForm />);
+        const { container } = render(<LoginForm />);
 
         const emailInput = screen.getByLabelText(/email address/i);
-        const submitButton = screen.getByRole('button', { name: /sign in/i });
+        const form = container.querySelector('form');
 
         // Trigger validation error
-        fireEvent.click(submitButton);
+        fireEvent.submit(form!);
         await waitFor(() => {
             expect(screen.getByText('Email is required')).toBeInTheDocument();
         });
