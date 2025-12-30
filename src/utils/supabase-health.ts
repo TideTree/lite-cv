@@ -7,7 +7,7 @@ import { supabase } from '../services/supabase';
 export async function checkSupabaseHealth(): Promise<boolean> {
     try {
         // Try to get the current session (this doesn't require authentication)
-        const { data, error } = await supabase.auth.getSession();
+        const { error } = await supabase.auth.getSession();
 
         // If we can get session data without error, connection is healthy
         return !error;

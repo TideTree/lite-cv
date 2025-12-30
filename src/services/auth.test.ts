@@ -15,7 +15,7 @@ vi.mock('./supabase', () => ({
     },
 }));
 
-import { AuthServiceImpl, authService, auth } from './auth';
+import { AuthServiceImpl, auth } from './auth';
 import { supabase } from './supabase';
 
 describe('AuthService', () => {

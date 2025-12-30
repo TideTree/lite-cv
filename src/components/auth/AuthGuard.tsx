@@ -31,7 +31,7 @@ export const AuthGuard: React.FC<AuthGuardProps> = ({
         checkAuth();
 
         // Listen for auth state changes
-        const unsubscribe = authService.onAuthStateChange((event, session) => {
+        const unsubscribe = authService.onAuthStateChange((_, session) => {
             setIsAuthenticated(!!session?.user);
         });
 

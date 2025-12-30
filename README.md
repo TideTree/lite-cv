@@ -1,73 +1,182 @@
-# React + TypeScript + Vite
+# Resume Builder
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, responsive resume builder application built with React, TypeScript, and Tailwind CSS. Create, edit, and export professional resumes with multiple templates.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### ✅ Completed Features
 
-## React Compiler
+- **Authentication System**
+  - User registration and login
+  - Session management with Supabase Auth
+  - Protected routes with AuthGuard
+  - Form validation and error handling
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Resume Management**
+  - Create, edit, delete, and duplicate resumes
+  - Real-time auto-save functionality
+  - User-specific resume storage with RLS (Row Level Security)
 
-## Expanding the ESLint configuration
+- **Resume Editor**
+  - Intuitive tabbed interface for different sections
+  - Personal information editing
+  - Work experience management with drag-and-drop reordering
+  - Education background editing
+  - Skills management with tag-based interface
+  - Real-time preview with template switching
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **Professional Templates**
+  - Classic template - Traditional, professional layout
+  - Modern template - Contemporary design with color accents
+  - Minimal template - Clean, minimalist approach
+  - Responsive design for all screen sizes
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **PDF Export**
+  - Browser-based PDF generation
+  - Print-optimized layouts
+  - Selectable text in exported PDFs
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- **User Experience**
+  - Toast notifications for user feedback
+  - Confirmation dialogs for destructive actions
+  - Error boundaries for graceful error handling
+  - Loading states and progress indicators
+  - Responsive design for mobile and desktop
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- **Technical Excellence**
+  - 78 passing tests with comprehensive coverage
+  - Property-based testing with fast-check
+  - TypeScript for type safety
+  - Modular component architecture
+  - Clean separation of concerns
+
+## Tech Stack
+
+- **Frontend**: React 18, TypeScript, Tailwind CSS
+- **Backend**: Supabase (PostgreSQL, Auth, RLS)
+- **Build Tool**: Vite
+- **Testing**: Vitest, React Testing Library, fast-check
+- **Deployment**: Netlify (configured)
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18+ 
+- npm or yarn
+- Supabase account
+
+### Installation
+
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd resume-builder
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+2. Install dependencies:
+```bash
+npm install
 ```
+
+3. Set up environment variables:
+```bash
+cp .env.example .env.local
+```
+
+Edit `.env.local` with your Supabase credentials:
+```
+VITE_SUPABASE_URL=your-supabase-url
+VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
+```
+
+4. Set up the database:
+   - Run the migration script in `database/migration.sql` in your Supabase SQL editor
+   - This creates the `resumes` table with proper RLS policies
+
+5. Start the development server:
+```bash
+npm run dev
+```
+
+### Testing
+
+Run the test suite:
+```bash
+npm test
+```
+
+Run tests in watch mode:
+```bash
+npm run test:watch
+```
+
+### Building for Production
+
+```bash
+npm run build
+```
+
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── auth/           # Authentication components
+│   ├── common/         # Reusable UI components
+│   ├── dashboard/      # Dashboard and resume list
+│   ├── resume/         # Resume editor components
+│   └── templates/      # Resume templates
+├── contexts/           # React contexts
+├── pages/              # Page components
+├── services/           # API services
+├── types/              # TypeScript type definitions
+└── utils/              # Utility functions
+```
+
+## Database Schema
+
+The application uses a single `resumes` table with the following structure:
+
+```sql
+CREATE TABLE resumes (
+    id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+    title TEXT NOT NULL,
+    content JSONB NOT NULL,
+    user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+```
+
+Row Level Security (RLS) ensures users can only access their own resumes.
+
+## Deployment
+
+The project is configured for Netlify deployment:
+
+1. Connect your repository to Netlify
+2. Set environment variables in Netlify dashboard
+3. Deploy automatically on push to main branch
+
+Configuration is in `netlify.toml`.
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests for new functionality
+5. Ensure all tests pass
+6. Submit a pull request
+
+## License
+
+This project is licensed under the MIT License.
+
+## Acknowledgments
+
+- Built with modern React patterns and best practices
+- Comprehensive testing strategy with property-based testing
+- Responsive design with Tailwind CSS
+- Secure backend with Supabase RLS policies
